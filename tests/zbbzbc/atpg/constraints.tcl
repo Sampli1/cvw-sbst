@@ -1,26 +1,14 @@
 # Functional constraints on the inputs of the bit manipulation unit sourced by atpg.tcl
 
 
-set MODES {clmul clmulh clmulr cpop clz ctz min minu max maxu orc.b rev8 sext.b sext.h zext.h}
-
-# mode    BSelect ZBBSelect Funct3 Funct7 Rs2E B (immediate, or rs2: free)
-array set MODE_TABLE {
-  clmul   {0x3 0x0 0x1 0x05 -  rs2}
-  clmulh  {0x3 0x0 0x3 0x05 -  rs2}
-  clmulr  {0x3 0x1 0x2 0x05 -  rs2}
-  clz     {0x2 0x0 0x1 0x30 0  0x600}
-  ctz     {0x2 0x0 0x1 0x30 1  0x601}
-  cpop    {0x2 0x0 0x1 0x30 2  0x602}
-  sext.b  {0x2 0x1 0x1 0x30 4  0x604}
-  sext.h  {0x2 0x1 0x1 0x30 5  0x605}
-  zext.h  {0x2 0x1 0x4 0x04 0  0x080}
-  orc.b   {0x2 0x2 0x5 0x14 7  0x287}
-  rev8    {0x2 0x2 0x5 0x34 24 0x698}
-  min     {0x2 0x3 0x4 0x05 -  rs2}
-  minu    {0x2 0x3 0x5 0x05 -  rs2}
-  max     {0x2 0x7 0x6 0x05 -  rs2}
-  maxu    {0x2 0x7 0x7 0x05 -  rs2}
+# zbbzbc_instr.txt, next to this file, one line per instruction in the order of the chain:
+# mode    BSelect ZBBSelect Funct3 Funct7 Rs2E B
+# (Rs2E "-" and B "rs2": R-type, left free)
+set f [open [file join [file dirname [info script]] zbbzbc_instr.txt]]
+foreach line [split [string trim [read $f]] "\n"] {
+  set MODE_TABLE([lindex $line 0]) [lrange $line 1 end]
 }
+close $f
 
 # Constrain each bit of a bus to the bits of a value.
 proc add_pi_constraints_bus {bus width value} {

@@ -11,9 +11,9 @@ LIB=${LIB:-$GATE/techLib.v}
 CONSTRAINTS=${CONSTRAINTS:-$CURRENT/constraints.tcl}
 BASE=${OUT:-$SBST/build/atpg/zbbzbc}
 
-# Instructions in the order of MODES in constraints.tcl, or a subset: MODES="clz cpop" bash run_atpg.sh
+# Instructions in the order of zbbzbc_instr.txt, or a subset: MODES="clz cpop" bash run_atpg.sh
 # Unconstrained run, outside the chain: MODES=free bash run_atpg.sh
-MODES=${MODES:-$(sed -n 's/^set MODES {\(.*\)}/\1/p' "$CONSTRAINTS")}
+MODES=${MODES:-$(cut -d' ' -f1 "$CURRENT/zbbzbc_instr.txt")}
 
 prev=""
 for mode in $MODES; do

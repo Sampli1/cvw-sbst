@@ -1,0 +1,5 @@
+# Extensions the test needs besides RV32I (make list shows those of each configuration).
+REQUIRES = zbb zbc
+# Maximum duration declared by the test, in clock cycles (checked by make report).
+# Provisional: 2956 instructions; tighten it after `make report`.
+MAX_CYCLES = 15000
