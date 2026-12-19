@@ -18,6 +18,7 @@ if {[info exists env(PREV)]} {
   add_faults {zbc.ZBC}
 }
 
+set_atpg -abort_limit 1000
 run_atpg
 report_summaries > $OUT/summary.rpt
 report_faults -level {5 10} > $OUT/by_block.rpt
