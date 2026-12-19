@@ -6,13 +6,17 @@ read_netlist -library $env(LIB)
 read_netlist $env(NETLIST)
 run_build_model $top
 
-# Functional constraints
+# Functional constraints of the instruction $env(MODE)
 source $env(CONSTRAINTS)
 run_drc
 
 set_faults -model stuck
-add_faults {zbb.ZBB}
-add_faults {zbc.ZBC}
+if {[info exists env(PREV)]} {
+  read_faults $env(PREV) -retain_code   ;# faults detected by the earlier runs stay DT, the rest is targeted
+} else {
+  add_faults {zbb.ZBB}
+  add_faults {zbc.ZBC}
+}
 
 run_atpg
 report_summaries > $OUT/summary.rpt
