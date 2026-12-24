@@ -1,0 +1,47 @@
+# 0x2265b1f5  16 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 93.56% 93.78%
+  # Fault Coverage: 91.56% 92.11%
+
+# 0x91b7584a  15 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 95.44% 95.71%
+  # Fault Coverage: 93.40% 94.01%
+
+# 0xcd613e30  15 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 95.18% 95.59%
+  # Fault Coverage: 93.14% 93.89%
+
+# 0xc386bbc4  16 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 95.27% 95.61%
+  # Fault Coverage: 93.23% 93.91%
+
+# 0x1e2feb89  18 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 95.08% 95.54%
+  # Fault Coverage: 93.04% 93.84%
+
+# 0xc2ce6f44  16 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 94.70% 94.80%
+  # Fault Coverage: 92.67% 93.11%
+
+# 0x7311d8a3  15 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 94.31% 94.72%
+  # Fault Coverage: 92.29% 93.03%
+
+# 0xa6cecc1b  17 ones
+  - 14 pairs -> 3856 cycles:
+  # Total Faults: 8450 14747
+  # Test Coverage: 95.11% 95.44%
+  # Fault Coverage: 93.07% 93.75%
